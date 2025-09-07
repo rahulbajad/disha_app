@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disha: Your Career Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a', // deep blue
+                        secondary: '#1e40af', // medium blue
+                        accent: '#f97316', // bright orange
+                        teal: '#14b8a6' // teal option
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <!-- Simple SVG Logo -->
+                    <svg class="w-8 h-8 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-primary">Disha</h1>
+                </div>
+                <button class="bg-accent hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors font-medium">
+                    Login / Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Don't Just Dream. Decide.</h2>
+            <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto fade-in">
+                Your personalized guide to choosing the right course, college, and career after school.
+            </p>
+            <button onclick="scrollToAptitude()" class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105 hover:shadow-lg">
+                Discover Your Path
+            </button>
+        </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Part A: Aptitude Quiz -->
+        <section id="aptitude-section" class="mb-20">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
+                <h3 class="text-3xl font-bold text-primary mb-4">Step 1: Discover Your Aptitude</h3>
+                <p class="text-gray-600 mb-6 text-lg">
+                    Take our quick assessment to find the academic stream that matches your interests and strengths.
+                </p>
+                <button onclick="startQuiz()" class="bg-teal hover:bg-teal-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                    Start the 3-Minute Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- Part B: Government Colleges Directory -->
+        <section class="mb-20">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
+                <h3 class="text-3xl font-bold text-primary mb-6">Step 2: Explore Nearby Government Colleges</h3>
+                
+                <!-- Search Bar -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <input type="text" placeholder="Search by District..." class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- College Cards -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <h4 class="text-xl font-semibold text-primary mb-2">Govt. Vidarbha Institute of Science & Humanities</h4>
+                        <p class="text-gray-600 mb-2">📍 Amravati, Maharashtra</p>
+                        <p class="text-gray-700 mb-4"><strong>Courses:</strong> B.Sc., B.A., B.Com</p>
+                        <button class="bg-primary hover:bg-blue-800 text-white px-4 py-2 rounded font-medium transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <h4 class="text-xl font-semibold text-primary mb-2">Shri Shivaji Science College</h4>
+                        <p class="text-gray-600 mb-2">📍 Amravati, Maharashtra</p>
+                        <p class="text-gray-700 mb-4"><strong>Courses:</strong> B.Sc. (Physics, Chemistry, Biology)</p>
+                        <button class="bg-primary hover:bg-blue-800 text-white px-4 py-2 rounded font-medium transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <h4 class="text-xl font-semibold text-primary mb-2">Government College of Arts & Commerce</h4>
+                        <p class="text-gray-600 mb-2">📍 Nagpur, Maharashtra</p>
+                        <p class="text-gray-700 mb-4"><strong>Courses:</strong> B.A., B.Com, BBA</p>
+                        <button class="bg-primary hover:bg-blue-800 text-white px-4 py-2 rounded font-medium transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <h4 class="text-xl font-semibold text-primary mb-2">Dr. Ambedkar Government Arts College</h4>
+                        <p class="text-gray-600 mb-2">📍 Mumbai, Maharashtra</p>
+                        <p class="text-gray-700 mb-4"><strong>Courses:</strong> B.A. (History, Political Science, Economics)</p>
+                        <button class="bg-primary hover:bg-blue-800 text-white px-4 py-2 rounded font-medium transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part C: Course to Career Mapping -->
+        <section class="mb-20">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
+                <h3 class="text-3xl font-bold text-primary mb-6">Step 3: See Your Future Career Path</h3>
+                
+                <!-- Tab Navigation -->
+                <div class="flex flex-wrap border-b border-gray-200 mb-6">
+                    <button onclick="switchTab('bsc')" id="tab-bsc" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-transparent hover:text-primary transition-colors">
+                        B.Sc.
+                    </button>
+                    <button onclick="switchTab('bcom')" id="tab-bcom" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-transparent hover:text-primary transition-colors">
+                        B.Com
+                    </button>
+                    <button onclick="switchTab('ba')" id="tab-ba" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-transparent hover:text-primary transition-colors">
+                        B.A.
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="content-bsc" class="tab-content">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">💼 Potential Jobs</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Data Analyst</li>
+                                <li>• Lab Technician</li>
+                                <li>• Scientific Researcher</li>
+                                <li>• Quality Control Analyst</li>
+                                <li>• Environmental Scientist</li>
+                                <li>• Biotechnology Specialist</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">🎓 Higher Studies</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• M.Sc. (Various Specializations)</li>
+                                <li>• M.Tech</li>
+                                <li>• PhD in Sciences</li>
+                                <li>• MBA (Science Background)</li>
+                                <li>• Medical Entrance (NEET)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">📋 Key Entrance Exams</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• GATE</li>
+                                <li>• CSIR NET</li>
+                                <li>• JAM</li>
+                                <li>• NEET (for Medicine)</li>
+                                <li>• CAT (for MBA)</li>
+                                <li>• UPSC Civil Services</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-bcom" class="tab-content hidden">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">💼 Potential Jobs</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Accountant</li>
+                                <li>• Financial Analyst</li>
+                                <li>• Business Consultant</li>
+                                <li>• Bank Officer</li>
+                                <li>• Tax Advisor</li>
+                                <li>• Investment Advisor</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">🎓 Higher Studies</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• MBA</li>
+                                <li>• M.Com</li>
+                                <li>• CA (Chartered Accountancy)</li>
+                                <li>• CS (Company Secretary)</li>
+                                <li>• CMA (Cost Accountancy)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">📋 Key Entrance Exams</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• CAT</li>
+                                <li>• MAT</li>
+                                <li>• XAT</li>
+                                <li>• CA Foundation</li>
+                                <li>• CS Foundation</li>
+                                <li>• Banking Exams (SBI, IBPS)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-ba" class="tab-content hidden">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">💼 Potential Jobs</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Content Writer</li>
+                                <li>• Journalist</li>
+                                <li>• Social Worker</li>
+                                <li>• Teacher</li>
+                                <li>• Government Officer</li>
+                                <li>• Cultural Coordinator</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">🎓 Higher Studies</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• M.A. (Various Subjects)</li>
+                                <li>• MBA</li>
+                                <li>• B.Ed (Teaching)</li>
+                                <li>• Mass Communication</li>
+                                <li>• Social Work</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary mb-4">📋 Key Entrance Exams</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• UPSC Civil Services</li>
+                                <li>• State PSC Exams</li>
+                                <li>• UGC NET</li>
+                                <li>• CAT (for MBA)</li>
+                                <li>• CTET (Teaching)</li>
+                                <li>• Mass Communication Entrance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Timeline & Alerts Section -->
+    <section class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-primary mb-8 text-center">Important Dates & Alerts</h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-accent">
+                    <h4 class="font-semibold text-gray-900 mb-2">MHT-CET 2026 Application Window Opens</h4>
+                    <p class="text-accent font-medium">📅 15 Jan 2026</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-teal">
+                    <h4 class="font-semibold text-gray-900 mb-2">National Scholarship Portal Deadline</h4>
+                    <p class="text-teal font-medium">📅 31 Dec 2025</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-primary">
+                    <h4 class="font-semibold text-gray-900 mb-2">Local College Admission Counseling Starts</h4>
+                    <p class="text-primary font-medium">📅 10 Feb 2026</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-accent">
+                    <h4 class="font-semibold text-gray-900 mb-2">NEET 2026 Registration Opens</h4>
+                    <p class="text-accent font-medium">📅 01 Mar 2026</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-teal">
+                    <h4 class="font-semibold text-gray-900 mb-2">JEE Main 2026 Session 1</h4>
+                    <p class="text-teal font-medium">📅 15 Apr 2026</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-primary">
+                    <h4 class="font-semibold text-gray-900 mb-2">CAT 2026 Registration Begins</h4>
+                    <p class="text-primary font-medium">📅 01 Aug 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <h4 class="text-2xl font-bold">Disha</h4>
+                    </div>
+                    <p class="text-blue-200">Your trusted career guidance companion for making informed educational decisions.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-blue-200">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Resources</h5>
+                    <ul class="space-y-2 text-blue-200">
+                        <li><a href="#" class="hover:text-white transition-colors">Career Guides</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">College Directory</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Scholarship Info</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Exam Calendar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Follow Us</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-blue-200 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.042-3.441.219-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.888-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.357-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center text-blue-200">
+                <p>&copy; 2025 Disha. All rights reserved. Made with ❤️ for Indian students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-primary">Career Aptitude Quiz</h3>
+                    <button onclick="closeQuiz()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+
+                <div id="quiz-content">
+                    <!-- Quiz questions will be inserted here -->
+                </div>
+
+                <div id="quiz-result" class="hidden">
+                    <!-- Quiz result will be shown here -->
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button id="prev-btn" onclick="previousQuestion()" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-6 py-2 rounded-lg hidden">
+                        Previous
+                    </button>
+                    <div class="flex space-x-4">
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-primary hover:bg-blue-800 text-white px-6 py-2 rounded-lg">
+                            Next
+                        </button>
+                        <button id="submit-btn" onclick="submitQuiz()" class="bg-accent hover:bg-orange-600 text-white px-6 py-2 rounded-lg hidden">
+                            Get My Result
+                        </button>
+                        <button id="restart-btn" onclick="startQuiz()" class="bg-teal hover:bg-teal-600 text-white px-6 py-2 rounded-lg hidden">
+                            Take Quiz Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        function scrollToAptitude() {
+            document.getElementById('aptitude-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Tab functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('border-primary', 'text-primary');
+                tab.classList.add('border-transparent');
+            });
+            
+            // Show selected content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`content-${tabName}`).classList.add('slide-in');
+            
+            // Activate selected tab
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.add('border-primary', 'text-primary');
+            activeTab.classList.remove('border-transparent');
+        }
+
+        // Initialize first tab as active
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTab('bsc');
+        });
+
+        // Quiz functionality
+        let currentQuestion = 0;
+        let answers = [];
+        
+        const questions = [
+            {
+                question: "When you have a difficult problem, you prefer to:",
+                options: [
+                    "Analyze data and find a logical solution",
+                    "Understand the human or social impact",
+                    "Find a practical, hands-on solution"
+                ]
+            },
+            {
+                question: "Which subjects do you enjoy the most?",
+                options: [
+                    "Physics, Math, Chemistry",
+                    "History, Literature, Sociology", 
+                    "Economics, Business Studies"
+                ]
+            },
+            {
+                question: "You are most creative when:",
+                options: [
+                    "Experimenting in a lab or solving complex equations",
+                    "Expressing ideas through writing or art",
+                    "Building a plan or managing a budget"
+                ]
+            },
+            {
+                question: "In group projects, you usually:",
+                options: [
+                    "Focus on research and technical aspects",
+                    "Handle communication and team coordination",
+                    "Manage timelines and resource allocation"
+                ]
+            }
+        ];
+
+        function startQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('restart-btn').classList.add('hidden');
+            showQuestion();
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-modal').classList.add('hidden');
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            const content = document.getElementById('quiz-content');
+            
+            content.innerHTML = `
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm text-gray-500">Question ${currentQuestion + 1} of ${questions.length}</span>
+                        <div class="w-full bg-gray-200 rounded-full h-2 ml-4">
+                            <div class="bg-primary h-2 rounded-full transition-all" style="width: ${((currentQuestion + 1) / questions.length) * 100}%"></div>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-6">${question.question}</h4>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                                <input type="radio" name="question${currentQuestion}" value="${index}" class="mr-3 text-primary">
+                                <span class="text-gray-700">${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Update button visibility
+            document.getElementById('prev-btn').classList.toggle('hidden', currentQuestion === 0);
+            document.getElementById('next-btn').classList.toggle('hidden', currentQuestion === questions.length - 1);
+            document.getElementById('submit-btn').classList.toggle('hidden', currentQuestion !== questions.length - 1);
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector(`input[name="question${currentQuestion}"]:checked`);
+            if (!selected) {
+                alert('Please select an answer before continuing.');
+                return;
+            }
+            
+            answers[currentQuestion] = parseInt(selected.value);
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+                
+                // Pre-select the previous answer
+                setTimeout(() => {
+                    if (answers[currentQuestion] !== undefined) {
+                        const radio = document.querySelector(`input[name="question${currentQuestion}"][value="${answers[currentQuestion]}"]`);
+                        if (radio) radio.checked = true;
+                    }
+                }, 100);
+            }
+        }
+
+        function submitQuiz() {
+            const selected = document.querySelector(`input[name="question${currentQuestion}"]:checked`);
+            if (!selected) {
+                alert('Please select an answer before submitting.');
+                return;
+            }
+            
+            answers[currentQuestion] = parseInt(selected.value);
+            showResult();
+        }
+
+        function showResult() {
+            // Count answers
+            const counts = [0, 0, 0];
+            answers.forEach(answer => counts[answer]++);
+            
+            // Find the most common answer
+            const maxCount = Math.max(...counts);
+            const resultIndex = counts.indexOf(maxCount);
+            
+            const results = [
+                {
+                    stream: "Science Stream",
+                    description: "Your interests align well with the Science Stream! This path can lead to exciting careers in Engineering, Medicine, and Research. You have a logical mindset and enjoy solving complex problems through systematic analysis.",
+                    careers: ["Engineer", "Doctor", "Research Scientist", "Data Analyst", "Biotechnology Specialist"],
+                    color: "text-blue-600"
+                },
+                {
+                    stream: "Arts/Humanities Stream", 
+                    description: "Your interests align well with the Arts/Humanities Stream! This path can lead to fulfilling careers in Literature, Social Sciences, and Creative Fields. You have strong communication skills and enjoy understanding human behavior and society.",
+                    careers: ["Journalist", "Psychologist", "Teacher", "Social Worker", "Content Creator"],
+                    color: "text-purple-600"
+                },
+                {
+                    stream: "Commerce Stream",
+                    description: "Your interests align well with the Commerce Stream! This path can lead to successful careers in Business, Finance, and Management. You have a practical mindset and enjoy working with numbers and business strategies.",
+                    careers: ["Business Analyst", "Financial Advisor", "Accountant", "Marketing Manager", "Entrepreneur"],
+                    color: "text-green-600"
+                }
+            ];
+            
+            const result = results[resultIndex];
+            
+            document.getElementById('quiz-content').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add('fade-in');
+            
+            resultDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold ${result.color} mb-4">Recommended: ${result.stream}</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-6">${result.description}</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h4 class="font-semibold text-gray-900 mb-3">Top Career Options for You:</h4>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            ${result.careers.map(career => `
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium text-gray-700 border">${career}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-600 mb-6">
+                        This is a general recommendation based on your preferences. Consider exploring more detailed career counseling for personalized guidance.
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('restart-btn').classList.remove('hidden');
+        }
+
+        // Close modal on outside click
+        document.getElementById('quiz-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeQuiz();
+            }
+        });
+    </script>
+</body>
+</html>
